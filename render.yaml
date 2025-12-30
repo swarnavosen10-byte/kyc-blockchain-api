@@ -12,8 +12,7 @@ services:
       - key: PYTHON_VERSION
         value: 3.13.0
       - key: MONGODB_URI
-        value: mongodb+srv://username:password@cluster.mongodb.net/kyc_system?retryWrites=true&w=majority
-        sync: false
+        generateValue: true
       - key: ENVIRONMENT
         value: production
     healthCheckPath: /health
