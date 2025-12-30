@@ -1,0 +1,20 @@
+services:
+  # FastAPI Web Service
+  - type: web
+    name: kyc-blockchain-api
+    env: python
+    region: oregon
+    plan: free
+    branch: main
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn final_kyc_api:app --host 0.0.0.0 --port $PORT --workers 2
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.0
+      - key: MONGODB_URI
+        value: mongodb+srv://username:password@cluster.mongodb.net/kyc_system?retryWrites=true&w=majority
+        sync: false
+      - key: ENVIRONMENT
+        value: production
+    healthCheckPath: /health
+    autoDeploy: true
